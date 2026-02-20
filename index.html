@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to PDF Converter - Auto Crop</title>
+    <meta name="description" content="แปลงรูปภาพหลายรูปเป็น PDF พร้อมตัดขอบดำอัตโนมัติและจัดลำดับก่อนสร้างไฟล์">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image to PDF Converter</h1>
+            <p>แปลงรูปภาพหลายๆ รูปเป็น PDF พร้อมฟีเจอร์ Crop อัตโนมัติ</p>
+        </header>
+
+        <main>
+            <noscript>
+                <div class="noscript">จำเป็นต้องเปิดใช้งาน JavaScript เพื่อใช้งานเว็บนี้</div>
+            </noscript>
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <h3>เลือกรูปภาพ</h3>
+                        <p>คลิกหรือลากไฟล์รูปภาพมาวางที่นี่ (รองรับหลายไฟล์)</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                        <button class="upload-btn" id="chooseFilesBtn" type="button">เลือกไฟล์</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="options-section">
+                <div class="options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="autoCrop" checked>
+                        <span class="checkmark"></span>
+                        <span>Crop รูปอัตโนมัติให้เต็ม</span>
+                    </label>
+                    <div class="quality-control">
+                        <label for="quality">คุณภาพ PDF:</label>
+                        <select id="quality">
+                            <option value="low">ต่ำ</option>
+                            <option value="medium" selected>ปานกลาง</option>
+                            <option value="high">สูง</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="hint" id="hintText">ทิป: ลากรูปในตารางเพื่อจัดลำดับหน้า PDF</div>
+            </section>
+
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <h3>รูปภาพที่เลือก (<span id="imageCount">0</span> รูป)</h3>
+                    <button class="btn btn-light" id="addMoreBtn" type="button">เพิ่มรูป</button>
+                </div>
+                <div class="image-grid" id="imageGrid">
+                    <!-- Images will be added here dynamically -->
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="clearAllBtn" type="button">ล้างทั้งหมด</button>
+                    <button class="btn btn-primary" id="generatePdfBtn" type="button">สร้าง PDF</button>
+                </div>
+            </section>
+        </main>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>กำลังสร้าง PDF...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
